@@ -40,10 +40,7 @@ object LocalDataProvider {
                 writerUserName = "Silvia",
                 tweetPublishingDate = "1h",
                 tweetContent = "Quando chega o verão, nada melhor que um bowl de pitaya geladinho. Refrescante e nutritivo! #verão2020 #frutadoVerão #pitaiabowl",
-                comments = 12,
-                retweets = 4,
-                loves = 5,
-                shares = 3
+                comments = 12, retweets = 4, loves = 5, shares = 3
             ),
             TweetUiState(
                 writerImageId = R.drawable.blue_white,
@@ -51,10 +48,7 @@ object LocalDataProvider {
                 writerUserName = "Bert",
                 tweetPublishingDate = "1h",
                 tweetContent = "Oi, verão! ☀️ #Rio40graus #verao2020 #cidadamaravilhosa",
-                comments = 8,
-                retweets = 2,
-                loves = 5,
-                shares = 1
+                comments = 8, retweets = 2, loves = 5, shares = 1
             ),
             TweetUiState(
                 writerImageId = R.drawable.blue_white,
@@ -62,10 +56,7 @@ object LocalDataProvider {
                 writerUserName = "Kian",
                 tweetPublishingDate = "15h",
                 tweetContent = "😍😍😍",
-                comments = 45,
-                retweets = 21,
-                loves = 342,
-                shares = 10
+                comments = 45, retweets = 21, loves = 342, shares = 10
             ),
             TweetUiState(
                 writerImageId = R.drawable.blue_white,
@@ -73,10 +64,7 @@ object LocalDataProvider {
                 writerUserName = "Ana",
                 tweetPublishingDate = "2h",
                 tweetContent = "Dia incrível com a galera! #verao2020 #tbt",
-                comments = 5,
-                retweets = 1,
-                loves = 18,
-                shares = 0
+                comments = 5, retweets = 1, loves = 18, shares = 0
             ),
             TweetUiState(
                 writerImageId = R.drawable.blue_white,
@@ -84,10 +72,7 @@ object LocalDataProvider {
                 writerUserName = "Lucas",
                 tweetPublishingDate = "3h",
                 tweetContent = "Alguém mais viciado nesse jogo novo? 🎮",
-                comments = 10,
-                retweets = 3,
-                loves = 25,
-                shares = 2
+                comments = 10, retweets = 3, loves = 25, shares = 2
             )
         )
     }
@@ -107,7 +92,7 @@ object LocalDataProvider {
             TrendingListItemUiState(
                 label = labels[i % labels.size],
                 title = titles[i % titles.size],
-                tweetCount = "${(i + 1) * 1000} posts"
+                numberOfPosts = (i + 1) * 1000
             )
         }
     }
@@ -126,10 +111,11 @@ object LocalDataProvider {
     fun generateRandomSpaceCards(numSpaces: Int): List<SpaceCardUiState> {
         return List(numSpaces) { i ->
             SpaceCardUiState(
-                status = "Ao vivo",
                 title = "Espaço $i",
-                hostName = "Host $i",
-                listenersCount = (i + 1) * 10
+                subtitles = listOf("Ao vivo agora"),
+                numberOfListener = (i + 1) * 10,
+                hostNickName = "Host $i",
+                hostDescription = "Bate-papo ao vivo"
             )
         }
     }
