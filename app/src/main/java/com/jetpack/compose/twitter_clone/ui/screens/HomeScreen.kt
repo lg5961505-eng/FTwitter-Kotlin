@@ -46,7 +46,6 @@ fun HomeScreen(
     state: HomeScreenUiState
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        HomeHeader()
 
         if (state.isLoading) {
             Box(
