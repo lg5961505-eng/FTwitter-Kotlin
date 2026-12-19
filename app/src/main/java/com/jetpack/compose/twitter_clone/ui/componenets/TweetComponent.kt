@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -68,7 +69,6 @@ fun TweetComponent(
                 .fillMaxWidth()
                 .padding(12.dp)
         ) {
-            // avatar redondo
             Image(
                 painter = painterResource(id = state.writerImageId),
                 contentDescription = "${state.writerNickName} image",
@@ -80,7 +80,7 @@ fun TweetComponent(
             Spacer(modifier = Modifier.width(10.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                // Nome  @usuario · data  ⌄
+                // Nome  @usuario · data  ...
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = state.writerNickName,
@@ -112,6 +112,20 @@ fun TweetComponent(
                     lineHeight = 21.sp,
                     modifier = Modifier.padding(top = 2.dp)
                 )
+
+                // foto do tweet
+                state.tweetImageId?.let { imageId ->
+                    Image(
+                        painter = painterResource(id = imageId),
+                        contentDescription = "foto do tweet",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .padding(top = 10.dp)
+                            .fillMaxWidth()
+                            .height(190.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                    )
+                }
 
                 // ações
                 Row(

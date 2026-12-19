@@ -10,13 +10,16 @@ data class TweetUiState(
     val writerUserName: String = "Writer UserName",
     val tweetPublishingDate: String = "2/2/2002",
     val tweetContent: String = """
-        welcome to my first tweet, 
-        it  is good to have some friends around you
-        
+        welcome to my first tweet,
+        it is good to have some friends around you
+
         done with my pleasure
     """.trimIndent(),
     val comments: Int = 0,
     val retweets: Int = 0,
     val loves: Int = 0,
-    val shares: Int = 0
+    val shares: Int = 0,
+    // foto do tweet (opcional). Ex.: R.drawable.minha_foto
+    @DrawableRes
+    val tweetImageId: Int? = null
 )

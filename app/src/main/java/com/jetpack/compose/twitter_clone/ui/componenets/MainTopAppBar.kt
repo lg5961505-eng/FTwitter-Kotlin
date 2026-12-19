@@ -27,13 +27,9 @@ private val TwDivider = Color(0xFFE1E8ED)
 @Composable
 fun MainTopAppBar(
     onNavigationIconClicked: () -> Unit = {},
-    navigationIcon: @Composable () -> Unit = {
-        Icon(
-            imageVector = Icons.Default.Menu,
-            contentDescription = null
-        )
-    },
-    // mantido só para não quebrar quem chama; o botão "Change App Icon" foi removido da tela
+    // mantido só para não quebrar quem chama (agora o ícone é o menu azul)
+    navigationIcon: @Composable () -> Unit = {},
+    // mantido só para não quebrar quem chama; o botão "Change App Icon" foi removido
     onChangeAppIconClicked: () -> Unit = {}
 ) {
     Column {
@@ -47,7 +43,11 @@ fun MainTopAppBar(
             },
             navigationIcon = {
                 IconButton(onClick = onNavigationIconClicked) {
-                    navigationIcon()
+                    Icon(
+                        imageVector = Icons.Filled.Menu,
+                        contentDescription = "Menu",
+                        tint = TwBlue
+                    )
                 }
             },
             actions = {
@@ -63,7 +63,7 @@ fun MainTopAppBar(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(1.dp)
+                .height(0.5.dp)
                 .background(TwDivider)
         )
     }

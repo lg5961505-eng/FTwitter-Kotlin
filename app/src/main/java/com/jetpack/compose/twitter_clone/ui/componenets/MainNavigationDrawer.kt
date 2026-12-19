@@ -136,6 +136,7 @@ fun MainNavigationDrawer(
                     },
                     onChangeAppIconClicked = onTopAppBarChangeAppIconClicked
                 ) },
+            floatingActionButton = { ComposeFab() },
             bottomBar = {
                 MainBottomAppBar(
                     onHomeIconClicked = onBottomAppBarHomeIconClicked,
