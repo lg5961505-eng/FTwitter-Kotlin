@@ -97,7 +97,7 @@ object LocalDataProvider {
         }
     }
 
-    fun generateRandomChats(count: Int): List<ChatUiState> {
+    fun getChats(count: Int): List<ChatUiState> {
         return List(count) { i ->
             ChatUiState(
                 userName = "Usuário $i",
