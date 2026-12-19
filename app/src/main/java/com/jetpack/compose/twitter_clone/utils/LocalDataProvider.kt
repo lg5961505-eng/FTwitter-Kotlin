@@ -35,59 +35,59 @@ object LocalDataProvider {
     fun getHomeScreenTweets(): List<TweetUiState> {
         return listOf(
             TweetUiState(
-                userName = "Silvia",
-                nickName = "machadocomida",
-                date = "1h",
-                tweetText = "Quando chega o verão, nada melhor que um bowl de pitaya geladinho. Refrescante e nutritivo! #verão2020 #frutadoVerão #pitaiabowl",
-                commentsCount = 12,
-                retweetCount = 4,
-                likesCount = 5,
-                viewsCount = 320,
-                tweetImageId = null
+                writerImageId = R.drawable.blue_white,
+                writerNickName = "machadocomida",
+                writerUserName = "Silvia",
+                tweetPublishingDate = "1h",
+                tweetContent = "Quando chega o verão, nada melhor que um bowl de pitaya geladinho. Refrescante e nutritivo! #verão2020 #frutadoVerão #pitaiabowl",
+                comments = 12,
+                retweets = 4,
+                loves = 5,
+                shares = 3
             ),
             TweetUiState(
-                userName = "Bert",
-                nickName = "blococoperere2",
-                date = "1h",
-                tweetText = "Oi, verão! ☀️ #Rio40graus #verao2020 #cidadamaravilhosa",
-                commentsCount = 8,
-                retweetCount = 2,
-                likesCount = 5,
-                viewsCount = 210,
-                tweetImageId = null
+                writerImageId = R.drawable.blue_white,
+                writerNickName = "blococoperere2",
+                writerUserName = "Bert",
+                tweetPublishingDate = "1h",
+                tweetContent = "Oi, verão! ☀️ #Rio40graus #verao2020 #cidadamaravilhosa",
+                comments = 8,
+                retweets = 2,
+                loves = 5,
+                shares = 1
             ),
             TweetUiState(
-                userName = "Kian",
-                nickName = "naturelvr49",
-                date = "15h",
-                tweetText = "😍😍😍",
-                commentsCount = 45,
-                retweetCount = 21,
-                likesCount = 342,
-                viewsCount = 1200,
-                tweetImageId = R.drawable.post_image_1
+                writerImageId = R.drawable.blue_white,
+                writerNickName = "naturelvr49",
+                writerUserName = "Kian",
+                tweetPublishingDate = "15h",
+                tweetContent = "😍😍😍",
+                comments = 45,
+                retweets = 21,
+                loves = 342,
+                shares = 10
             ),
             TweetUiState(
-                userName = "Ana",
-                nickName = "anaclara",
-                date = "2h",
-                tweetText = "Dia incrível com a galera! #verao2020 #tbt",
-                commentsCount = 5,
-                retweetCount = 1,
-                likesCount = 18,
-                viewsCount = 180,
-                tweetImageId = null
+                writerImageId = R.drawable.blue_white,
+                writerNickName = "anaclara",
+                writerUserName = "Ana",
+                tweetPublishingDate = "2h",
+                tweetContent = "Dia incrível com a galera! #verao2020 #tbt",
+                comments = 5,
+                retweets = 1,
+                loves = 18,
+                shares = 0
             ),
             TweetUiState(
-                userName = "Lucas",
-                nickName = "lucaspixalerta",
-                date = "3h",
-                tweetText = "Alguém mais viciado nesse jogo novo? 🎮",
-                commentsCount = 10,
-                retweetCount = 3,
-                likesCount = 25,
-                viewsCount = 400,
-                tweetImageId = null
+                writerImageId = R.drawable.blue_white,
+                writerNickName = "lucaspixalerta",
+                writerUserName = "Lucas",
+                tweetPublishingDate = "3h",
+                tweetContent = "Alguém mais viciado nesse jogo novo? 🎮",
+                comments = 10,
+                retweets = 3,
+                loves = 25,
+                shares = 2
             )
         )
     }
@@ -102,13 +102,7 @@ object LocalDataProvider {
 
     fun generateTrendingListItems(count: Int = 10): List<TrendingListItemUiState> {
         val labels = listOf("Tendência no Brasil", "Esportes", "Política", "Entretenimento", "Tecnologia")
-        val titles = listOf(
-            "Verão 2026",
-            "Copa do Mundo",
-            "Nova atualização",
-            "Assunto do momento",
-            "Notícia urgente"
-        )
+        val titles = listOf("Verão 2026", "Copa do Mundo", "Nova atualização", "Assunto do momento", "Notícia urgente")
         return List(count) { i ->
             TrendingListItemUiState(
                 label = labels[i % labels.size],
